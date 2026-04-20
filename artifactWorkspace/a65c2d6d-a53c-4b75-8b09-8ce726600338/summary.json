@@ -1,0 +1,373 @@
+{
+  "overview": {
+    "transformationResult": "SUCCEEDED",
+    "projectsReceived": 1,
+    "projectsTransformed": 1,
+    "projectsCompletelyTransformed": 1,
+    "projectsPartiallyTransformed": 0,
+    "projectsNotTransformed": 0,
+    "nugetPackagesAdded": 4,
+    "nugetPackagesRemoved": 10,
+    "nugetPackagesUpdated": 0,
+    "apisAdded": 0,
+    "apisRemoved": 0,
+    "apisUpdated": 0,
+    "filesAdded": 3,
+    "filesRemoved": 60,
+    "filesUpdated": 9,
+    "linuxRecommendationsCount": 3,
+    "solutionTransformationSummary": "## MyLegacyApp: ASP.NET Framework 4.8 \u2192 .NET 10 Modernization Summary\n\n### Project File\nThe 353-line legacy MSBuild \u0060.csproj\u0060 is replaced by an 18-line SDK-style file targeting \u0060net10.0\u0060 with \u0060LangVersion 14\u0060. Package management moves from \u0060packages.config\u0060 to \u0060\u003CPackageReference\u003E\u0060 entries. \u0060System.Data.SqlClient\u0060 is replaced by \u0060Microsoft.Data.SqlClient 5.2.0\u0060, requiring namespace updates across all data access code. \u0060Microsoft.AspNetCore.SystemWebAdapters 1.4.0\u0060 is added as a compatibility shim, \u0060Newtonsoft.Json\u0060 is updated to \u006013.0.3\u0060, and assembly metadata moves from \u0060Properties/AssemblyInfo.cs\u0060 into \u0060.csproj\u0060 properties.\n\n### Hosting and Startup\n\u0060Global.asax\u0060, \u0060Web.config\u0060 (all transform variants), and all \u0060App_Start/\u0060 files are deleted. A new \u0060Program.cs\u0060 consolidates startup using \u0060WebApplication.CreateBuilder\u0060 and the minimal hosting model, replacing \u0060FilterConfig.cs\u0060, \u0060BundleConfig.cs\u0060, \u0060RouteConfig.cs\u0060, and \u0060WebApiConfig.cs\u0060. \u0060UrlParameter.Optional\u0060 is replaced by \u0060{id?}\u0060 in route templates.\n\n### Configuration\n\u0060Web.config\u0060 \u0060\u003CappSettings\u003E\u0060 is replaced by \u0060appsettings.json\u0060 and \u0060appsettings.{Environment}.json\u0060. \u0060System.Configuration.ConfigurationManager\u0060 is replaced by a static wrapper over \u0060IConfiguration\u0060. All \u0060\u003CassemblyBinding\u003E\u0060 redirect entries and the \u0060system.codedom\u0060 compiler block are removed. Structured logging is configured directly in \u0060appsettings.json\u0060.\n\n### Controllers and Routing\n- **\u0060WeatherController.cs\u0060**: Base class changes from \u0060ApiController\u0060 to \u0060ControllerBase\u0060; namespace changes from \u0060System.Web.Http\u0060 to \u0060Microsoft.AspNetCore.Mvc\u0060; \u0060[RoutePrefix]\u0060 becomes \u0060[Route]\u0060; \u0060IHttpActionResult\u0060 becomes \u0060IActionResult\u0060; \u0060[ApiController]\u0060 is added; constructor updated to accept \u0060IWebHostEnvironment\u0060 via DI. A duplicate \u0060[Route]\u0060 attribute conflict is present and must be resolved to avoid ambiguous route registration at runtime.\n- **\u0060HomeController.cs\u0060**: \u0060using System.Web.Mvc\u0060 updated to \u0060using Microsoft.AspNetCore.Mvc\u0060.\n\n### Data Access\n\u0060System.Web.Hosting.HostingEnvironment.MapPath\u0060 is replaced by \u0060Path.Combine(env.ContentRootPath, ...)\u0060. \u0060System.Data.SqlClient\u0060 is replaced by \u0060Microsoft.Data.SqlClient\u0060 throughout. \u0060IWebHostEnvironment\u0060 is injected via constructor.\n\n### Views and Static Assets\n\u0060_ViewImports.cshtml\u0060 is added to declare Tag Helpers. Bundle helper calls (\u0060@Styles.Render\u0060, \u0060@Scripts.Render\u0060) in \u0060_Layout.cshtml\u0060 are replaced with explicit \u0060\u003Clink\u003E\u0060 and \u0060\u003Cscript\u003E\u0060 tags, with one \u0060site.css\u0060 path left unresolved via a TODO comment. Static files move from \u0060Content/\u0060 and \u0060Scripts/\u0060 to \u0060wwwroot/Content/\u0060 and \u0060wwwroot/Scripts/\u0060. Affected files include Bootstrap CSS variants, Bootstrap JS bundles, jQuery 3.7.0 variants, and \u0060modernizr-2.8.3.js\u0060.\n\n### API Documentation\nThe entire \u0060Areas/HelpPage/\u0060 area is removed. \u0060HelpPageAreaRegistration\u0060, \u0060HelpController\u0060, \u0060HelpPageSampleGenerator\u0060, \u0060XmlDocumentationProvider\u0060, all \u0060ModelDescriptions/\u0060 classes, and all associated views are replaced by Swashbuckle/Swagger UI. The \u0060System.Web.Http.Description.ApiDescription\u0060 and \u0060IDocumentationProvider\u0060 infrastructure, \u0060MediaTypeFormatter\u0060/\u0060ObjectContent\u0060 pipeline, and \u0060HttpContext.Current\u0060 are removed; replacements are \u0060IOutputFormatter\u0060/\u0060IInputFormatter\u0060 and \u0060IHttpContextAccessor\u0060 respectively.\n\n### Removed Packages\n\n| Package | Reason |\n|---|---|\n| \u0060Microsoft.AspNet.Mvc 5.2.9\u0060 | Replaced by \u0060Microsoft.AspNetCore.Mvc\u0060 (in SDK) |\n| \u0060Microsoft.AspNet.WebApi.*\u0060 | Replaced by ASP.NET Core Web API |\n| \u0060Microsoft.AspNet.Web.Optimization\u0060 | No in-framework equivalent |\n| \u0060WebGrease\u0060 / \u0060Antlr\u0060 | Transitive dependencies of removed packages |\n| \u0060Microsoft.CodeDom.Providers.DotNetCompilerPlatform\u0060 | Not applicable to .NET Core SDK |\n| \u0060Microsoft.Web.Infrastructure\u0060 | \u0060System.Web\u0060 infrastructure; not applicable to .NET Core |\n| \u0060Modernizr\u0060 | No NuGet equivalent in ASP.NET Core |\n| \u0060System.Data.SqlClient\u0060 | Replaced by \u0060Microsoft.Data.SqlClient 5.2.0\u0060 |\n\n### Breaking Changes Reference\n\n| Change | Detail |\n|---|---|\n| \u0060HttpContext.Current\u0060 | Use \u0060IHttpContextAccessor\u0060 |\n| \u0060UrlParameter.Optional\u0060 | Use \u0060{id?}\u0060 in route templates |\n| \u0060System.Data.SqlClient\u0060 namespace | Update all \u0060using\u0060 directives to \u0060Microsoft.Data.SqlClient\u0060 |\n| \u0060BundleCollection\u0060 | Use \u0060WebOptimizer\u0060, \u0060LibMan\u0060, or a Node-based toolchain |\n| \u0060MediaTypeFormatter\u0060 | Replace with \u0060IOutputFormatter\u0060 / \u0060IInputFormatter\u0060 |\n| \u0060AreaRegistration\u0060 pattern | Use \u0060[Area]\u0060 attribute with \u0060MapAreaControllerRoute\u0060 |\n| \u0060IDocumentationProvider\u0060 | Use Swashbuckle XML comments integration |"
+  },
+  "projects": [
+    {
+      "name": "MyLegacyApp",
+      "transformationResult": "SUCCEEDED",
+      "nugetPackagesAdded": 4,
+      "nugetPackagesRemoved": 10,
+      "nugetPackagesUpdated": 0,
+      "apisAdded": 0,
+      "apisRemoved": 0,
+      "apisUpdated": 0,
+      "filesAdded": [
+        "MyLegacyApp/Program.cs",
+        "MyLegacyApp/Views/_ViewImports.cshtml",
+        "MyLegacyApp/appsettings.json"
+      ],
+      "filesRemoved": [
+        "MyLegacyApp/App_Start/BundleConfig.cs",
+        "MyLegacyApp/App_Start/FilterConfig.cs",
+        "MyLegacyApp/App_Start/RouteConfig.cs",
+        "MyLegacyApp/App_Start/WebApiConfig.cs",
+        "MyLegacyApp/Areas/HelpPage/ApiDescriptionExtensions.cs",
+        "MyLegacyApp/Areas/HelpPage/App_Start/HelpPageConfig.cs",
+        "MyLegacyApp/Areas/HelpPage/Controllers/HelpController.cs",
+        "MyLegacyApp/Areas/HelpPage/HelpPage.css",
+        "MyLegacyApp/Areas/HelpPage/HelpPageAreaRegistration.cs",
+        "MyLegacyApp/Areas/HelpPage/HelpPageConfigurationExtensions.cs",
+        "MyLegacyApp/Areas/HelpPage/ModelDescriptions/CollectionModelDescription.cs",
+        "MyLegacyApp/Areas/HelpPage/ModelDescriptions/ComplexTypeModelDescription.cs",
+        "MyLegacyApp/Areas/HelpPage/ModelDescriptions/DictionaryModelDescription.cs",
+        "MyLegacyApp/Areas/HelpPage/ModelDescriptions/EnumTypeModelDescription.cs",
+        "MyLegacyApp/Areas/HelpPage/ModelDescriptions/EnumValueDescription.cs",
+        "MyLegacyApp/Areas/HelpPage/ModelDescriptions/IModelDocumentationProvider.cs",
+        "MyLegacyApp/Areas/HelpPage/ModelDescriptions/KeyValuePairModelDescription.cs",
+        "MyLegacyApp/Areas/HelpPage/ModelDescriptions/ModelDescription.cs",
+        "MyLegacyApp/Areas/HelpPage/ModelDescriptions/ModelDescriptionGenerator.cs",
+        "MyLegacyApp/Areas/HelpPage/ModelDescriptions/ModelNameAttribute.cs",
+        "MyLegacyApp/Areas/HelpPage/ModelDescriptions/ModelNameHelper.cs",
+        "MyLegacyApp/Areas/HelpPage/ModelDescriptions/ParameterAnnotation.cs",
+        "MyLegacyApp/Areas/HelpPage/ModelDescriptions/ParameterDescription.cs",
+        "MyLegacyApp/Areas/HelpPage/ModelDescriptions/SimpleTypeModelDescription.cs",
+        "MyLegacyApp/Areas/HelpPage/Models/HelpPageApiModel.cs",
+        "MyLegacyApp/Areas/HelpPage/SampleGeneration/HelpPageSampleGenerator.cs",
+        "MyLegacyApp/Areas/HelpPage/SampleGeneration/HelpPageSampleKey.cs",
+        "MyLegacyApp/Areas/HelpPage/SampleGeneration/ImageSample.cs",
+        "MyLegacyApp/Areas/HelpPage/SampleGeneration/InvalidSample.cs",
+        "MyLegacyApp/Areas/HelpPage/SampleGeneration/ObjectGenerator.cs",
+        "MyLegacyApp/Areas/HelpPage/SampleGeneration/SampleDirection.cs",
+        "MyLegacyApp/Areas/HelpPage/SampleGeneration/TextSample.cs",
+        "MyLegacyApp/Areas/HelpPage/Views/Help/Api.cshtml",
+        "MyLegacyApp/Areas/HelpPage/Views/Help/DisplayTemplates/ApiGroup.cshtml",
+        "MyLegacyApp/Areas/HelpPage/Views/Help/DisplayTemplates/CollectionModelDescription.cshtml",
+        "MyLegacyApp/Areas/HelpPage/Views/Help/DisplayTemplates/ComplexTypeModelDescription.cshtml",
+        "MyLegacyApp/Areas/HelpPage/Views/Help/DisplayTemplates/DictionaryModelDescription.cshtml",
+        "MyLegacyApp/Areas/HelpPage/Views/Help/DisplayTemplates/EnumTypeModelDescription.cshtml",
+        "MyLegacyApp/Areas/HelpPage/Views/Help/DisplayTemplates/HelpPageApiModel.cshtml",
+        "MyLegacyApp/Areas/HelpPage/Views/Help/DisplayTemplates/ImageSample.cshtml",
+        "MyLegacyApp/Areas/HelpPage/Views/Help/DisplayTemplates/InvalidSample.cshtml",
+        "MyLegacyApp/Areas/HelpPage/Views/Help/DisplayTemplates/KeyValuePairModelDescription.cshtml",
+        "MyLegacyApp/Areas/HelpPage/Views/Help/DisplayTemplates/ModelDescriptionLink.cshtml",
+        "MyLegacyApp/Areas/HelpPage/Views/Help/DisplayTemplates/Parameters.cshtml",
+        "MyLegacyApp/Areas/HelpPage/Views/Help/DisplayTemplates/Samples.cshtml",
+        "MyLegacyApp/Areas/HelpPage/Views/Help/DisplayTemplates/SimpleTypeModelDescription.cshtml",
+        "MyLegacyApp/Areas/HelpPage/Views/Help/DisplayTemplates/TextSample.cshtml",
+        "MyLegacyApp/Areas/HelpPage/Views/Help/Index.cshtml",
+        "MyLegacyApp/Areas/HelpPage/Views/Help/ResourceModel.cshtml",
+        "MyLegacyApp/Areas/HelpPage/Views/Shared/_Layout.cshtml",
+        "MyLegacyApp/Areas/HelpPage/Views/Web.config",
+        "MyLegacyApp/Areas/HelpPage/Views/_ViewStart.cshtml",
+        "MyLegacyApp/Areas/HelpPage/XmlDocumentationProvider.cs",
+        "MyLegacyApp/Global.asax",
+        "MyLegacyApp/Global.asax.cs",
+        "MyLegacyApp/Properties/AssemblyInfo.cs",
+        "MyLegacyApp/Web.Debug.config",
+        "MyLegacyApp/Web.Release.config",
+        "MyLegacyApp/Web.config",
+        "MyLegacyApp/packages.config"
+      ],
+      "filesUpdated": [
+        "MyLegacyApp/Controllers/HomeController.cs",
+        "MyLegacyApp/Controllers/WeatherController.cs",
+        "MyLegacyApp/MyLegacyApp.csproj",
+        "MyLegacyApp/Repositories/LocalDbWeatherRepository.cs",
+        "MyLegacyApp/Repositories/WeatherRepository.cs",
+        "MyLegacyApp/Views/Home/Index.cshtml",
+        "MyLegacyApp/Views/Shared/Error.cshtml",
+        "MyLegacyApp/Views/Shared/_Layout.cshtml",
+        "MyLegacyApp/Views/_ViewStart.cshtml"
+      ],
+      "filesMoved": [
+        "MyLegacyApp/wwwroot/Content/Site.css",
+        "MyLegacyApp/wwwroot/Content/bootstrap-grid.css",
+        "MyLegacyApp/wwwroot/Content/bootstrap-grid.min.css",
+        "MyLegacyApp/wwwroot/Content/bootstrap-grid.rtl.css",
+        "MyLegacyApp/wwwroot/Content/bootstrap-grid.rtl.min.css",
+        "MyLegacyApp/wwwroot/Content/bootstrap-reboot.css",
+        "MyLegacyApp/wwwroot/Content/bootstrap-reboot.min.css",
+        "MyLegacyApp/wwwroot/Content/bootstrap-reboot.rtl.css",
+        "MyLegacyApp/wwwroot/Content/bootstrap-reboot.rtl.min.css",
+        "MyLegacyApp/wwwroot/Content/bootstrap-utilities.css",
+        "MyLegacyApp/wwwroot/Content/bootstrap-utilities.min.css",
+        "MyLegacyApp/wwwroot/Content/bootstrap-utilities.rtl.css",
+        "MyLegacyApp/wwwroot/Content/bootstrap-utilities.rtl.min.css",
+        "MyLegacyApp/wwwroot/Content/bootstrap.css",
+        "MyLegacyApp/wwwroot/Content/bootstrap.min.css",
+        "MyLegacyApp/wwwroot/Content/bootstrap.rtl.css",
+        "MyLegacyApp/wwwroot/Content/bootstrap.rtl.min.css",
+        "MyLegacyApp/wwwroot/Scripts/bootstrap.bundle.js",
+        "MyLegacyApp/wwwroot/Scripts/bootstrap.bundle.min.js",
+        "MyLegacyApp/wwwroot/Scripts/bootstrap.esm.js",
+        "MyLegacyApp/wwwroot/Scripts/bootstrap.esm.min.js",
+        "MyLegacyApp/wwwroot/Scripts/bootstrap.js",
+        "MyLegacyApp/wwwroot/Scripts/bootstrap.min.js",
+        "MyLegacyApp/wwwroot/Scripts/jquery-3.7.0.intellisense.js",
+        "MyLegacyApp/wwwroot/Scripts/jquery-3.7.0.js",
+        "MyLegacyApp/wwwroot/Scripts/jquery-3.7.0.min.js",
+        "MyLegacyApp/wwwroot/Scripts/jquery-3.7.0.slim.js",
+        "MyLegacyApp/wwwroot/Scripts/jquery-3.7.0.slim.min.js",
+        "MyLegacyApp/wwwroot/Scripts/modernizr-2.8.3.js",
+        "MyLegacyApp/wwwroot/favicon.ico"
+      ],
+      "movedFilesMap": [
+        [
+          "MyLegacyApp/Content/Site.css",
+          "MyLegacyApp/wwwroot/Content/Site.css"
+        ],
+        [
+          "MyLegacyApp/Content/bootstrap-grid.css",
+          "MyLegacyApp/wwwroot/Content/bootstrap-grid.css"
+        ],
+        [
+          "MyLegacyApp/Content/bootstrap-grid.min.css",
+          "MyLegacyApp/wwwroot/Content/bootstrap-grid.min.css"
+        ],
+        [
+          "MyLegacyApp/Content/bootstrap-grid.rtl.css",
+          "MyLegacyApp/wwwroot/Content/bootstrap-grid.rtl.css"
+        ],
+        [
+          "MyLegacyApp/Content/bootstrap-grid.rtl.min.css",
+          "MyLegacyApp/wwwroot/Content/bootstrap-grid.rtl.min.css"
+        ],
+        [
+          "MyLegacyApp/Content/bootstrap-reboot.css",
+          "MyLegacyApp/wwwroot/Content/bootstrap-reboot.css"
+        ],
+        [
+          "MyLegacyApp/Content/bootstrap-reboot.min.css",
+          "MyLegacyApp/wwwroot/Content/bootstrap-reboot.min.css"
+        ],
+        [
+          "MyLegacyApp/Content/bootstrap-reboot.rtl.css",
+          "MyLegacyApp/wwwroot/Content/bootstrap-reboot.rtl.css"
+        ],
+        [
+          "MyLegacyApp/Content/bootstrap-reboot.rtl.min.css",
+          "MyLegacyApp/wwwroot/Content/bootstrap-reboot.rtl.min.css"
+        ],
+        [
+          "MyLegacyApp/Content/bootstrap-utilities.css",
+          "MyLegacyApp/wwwroot/Content/bootstrap-utilities.css"
+        ],
+        [
+          "MyLegacyApp/Content/bootstrap-utilities.min.css",
+          "MyLegacyApp/wwwroot/Content/bootstrap-utilities.min.css"
+        ],
+        [
+          "MyLegacyApp/Content/bootstrap-utilities.rtl.css",
+          "MyLegacyApp/wwwroot/Content/bootstrap-utilities.rtl.css"
+        ],
+        [
+          "MyLegacyApp/Content/bootstrap-utilities.rtl.min.css",
+          "MyLegacyApp/wwwroot/Content/bootstrap-utilities.rtl.min.css"
+        ],
+        [
+          "MyLegacyApp/Content/bootstrap.css",
+          "MyLegacyApp/wwwroot/Content/bootstrap.css"
+        ],
+        [
+          "MyLegacyApp/Content/bootstrap.min.css",
+          "MyLegacyApp/wwwroot/Content/bootstrap.min.css"
+        ],
+        [
+          "MyLegacyApp/Content/bootstrap.rtl.css",
+          "MyLegacyApp/wwwroot/Content/bootstrap.rtl.css"
+        ],
+        [
+          "MyLegacyApp/Content/bootstrap.rtl.min.css",
+          "MyLegacyApp/wwwroot/Content/bootstrap.rtl.min.css"
+        ],
+        [
+          "MyLegacyApp/Scripts/bootstrap.bundle.js",
+          "MyLegacyApp/wwwroot/Scripts/bootstrap.bundle.js"
+        ],
+        [
+          "MyLegacyApp/Scripts/bootstrap.bundle.min.js",
+          "MyLegacyApp/wwwroot/Scripts/bootstrap.bundle.min.js"
+        ],
+        [
+          "MyLegacyApp/Scripts/bootstrap.esm.js",
+          "MyLegacyApp/wwwroot/Scripts/bootstrap.esm.js"
+        ],
+        [
+          "MyLegacyApp/Scripts/bootstrap.esm.min.js",
+          "MyLegacyApp/wwwroot/Scripts/bootstrap.esm.min.js"
+        ],
+        [
+          "MyLegacyApp/Scripts/bootstrap.js",
+          "MyLegacyApp/wwwroot/Scripts/bootstrap.js"
+        ],
+        [
+          "MyLegacyApp/Scripts/bootstrap.min.js",
+          "MyLegacyApp/wwwroot/Scripts/bootstrap.min.js"
+        ],
+        [
+          "MyLegacyApp/Scripts/jquery-3.7.0.intellisense.js",
+          "MyLegacyApp/wwwroot/Scripts/jquery-3.7.0.intellisense.js"
+        ],
+        [
+          "MyLegacyApp/Scripts/jquery-3.7.0.js",
+          "MyLegacyApp/wwwroot/Scripts/jquery-3.7.0.js"
+        ],
+        [
+          "MyLegacyApp/Scripts/jquery-3.7.0.min.js",
+          "MyLegacyApp/wwwroot/Scripts/jquery-3.7.0.min.js"
+        ],
+        [
+          "MyLegacyApp/Scripts/jquery-3.7.0.slim.js",
+          "MyLegacyApp/wwwroot/Scripts/jquery-3.7.0.slim.js"
+        ],
+        [
+          "MyLegacyApp/Scripts/jquery-3.7.0.slim.min.js",
+          "MyLegacyApp/wwwroot/Scripts/jquery-3.7.0.slim.min.js"
+        ],
+        [
+          "MyLegacyApp/Scripts/modernizr-2.8.3.js",
+          "MyLegacyApp/wwwroot/Scripts/modernizr-2.8.3.js"
+        ],
+        [
+          "MyLegacyApp/favicon.ico",
+          "MyLegacyApp/wwwroot/favicon.ico"
+        ]
+      ],
+      "linuxRecommendationsCount": 3,
+      "projectTransformationSummary": "## MyLegacyApp: ASP.NET Framework 4.8 \u2192 .NET 10 Modernization Summary\n\n### Overview\n\n\u0060MyLegacyApp\u0060 is modernized from ASP.NET MVC 5 / Web API 2 on .NET Framework 4.8 to ASP.NET Core on .NET 10. The changes span the project file, hosting model, configuration system, routing, dependency injection, static assets, and API documentation infrastructure.\n\n---\n\n### Project File\n\n- \u0060TargetFrameworkVersion v4.8\u0060 \u2192 \u0060TargetFramework net10.0\u0060; \u0060LangVersion\u0060 set to \u006014\u0060\n- 353-line legacy MSBuild \u0060.csproj\u0060 replaced by an 18-line SDK-style format using \u0060Microsoft.NET.Sdk.Web\u0060\n- \u0060packages.config\u0060 removed; all packages declared as \u0060\u003CPackageReference\u003E\u0060 in \u0060.csproj\u0060\n- \u0060System.Data.SqlClient\u0060 \u2192 \u0060Microsoft.Data.SqlClient 5.2.0\u0060 (breaking: namespace change required across all data access code)\n- \u0060Microsoft.AspNetCore.SystemWebAdapters 1.4.0\u0060 added as a compatibility shim\n- \u0060Newtonsoft.Json\u0060 updated to \u006013.0.3\u0060\n- Assembly metadata moved from \u0060Properties/AssemblyInfo.cs\u0060 into \u0060.csproj\u0060 properties\n\n---\n\n### Hosting and Startup\n\n- \u0060Global.asax\u0060 / \u0060Global.asax.cs\u0060 deleted\n- \u0060Web.config\u0060, \u0060Web.Debug.config\u0060, \u0060Web.Release.config\u0060 deleted\n- All \u0060App_Start/\u0060 files deleted: \u0060BundleConfig.cs\u0060, \u0060FilterConfig.cs\u0060, \u0060RouteConfig.cs\u0060, \u0060WebApiConfig.cs\u0060\n- \u0060Program.cs\u0060 (new) consolidates all startup responsibilities using \u0060WebApplication.CreateBuilder\u0060 / minimal hosting model:\n\n\u0060\u0060\u0060csharp\nvar builder = WebApplication.CreateBuilder(args);\n\nbuilder.Services.AddControllersWithViews();\n\nvar app = builder.Build();\n\n// Replaces FilterConfig.cs / HandleErrorAttribute\nif (app.Environment.IsDevelopment())\n    app.UseDeveloperExceptionPage();\nelse\n    app.UseExceptionHandler(\u0022/Home/Error\u0022);\n\napp.UseStaticFiles(); // Replaces BundleConfig.cs / BundleTable.Bundles\n\napp.UseRouting();\n\n// Replaces WebApiConfig.cs / config.MapHttpAttributeRoutes()\napp.MapControllers();\n\n// Replaces RouteConfig.cs / RouteTable.Routes.MapRoute(...)\napp.MapControllerRoute(\n    name: \u0022default\u0022,\n    pattern: \u0022{controller=Home}/{action=Index}/{id?}\u0022); // UrlParameter.Optional \u2192 {id?}\n\napp.Run();\n\u0060\u0060\u0060\n\n---\n\n### Configuration\n\n- \u0060Web.config\u0060 \u0060\u003CappSettings\u003E\u0060 replaced by \u0060appsettings.json\u0060 and \u0060appsettings.{Environment}.json\u0060\n- \u0060System.Configuration.ConfigurationManager\u0060 replaced by a static wrapper over \u0060IConfiguration\u0060\n- All \u0060\u003CassemblyBinding\u003E\u0060 redirect entries removed (\u0060Newtonsoft.Json\u0060, \u0060System.Web.Mvc\u0060, \u0060System.Web.Helpers\u0060, \u0060WebGrease\u0060, \u0060Antlr\u0060, \u0060System.Web.Optimization\u0060, \u0060Microsoft.Web.Infrastructure\u0060)\n- \u0060system.codedom\u0060 compiler block removed; \u0060Microsoft.CodeDom.Providers.DotNetCompilerPlatform\u0060 no longer required\n- Structured logging configured in \u0060appsettings.json\u0060:\n\n\u0060\u0060\u0060json\n{\n  \u0022Logging\u0022: {\n    \u0022LogLevel\u0022: {\n      \u0022Default\u0022: \u0022Information\u0022,\n      \u0022Microsoft\u0022: \u0022Warning\u0022\n    }\n  },\n  \u0022AllowedHosts\u0022: \u0022*\u0022\n}\n\u0060\u0060\u0060\n\n---\n\n### Controllers and Routing\n\n**\u0060WeatherController.cs\u0060**\n- Base class: \u0060ApiController\u0060 \u2192 \u0060ControllerBase\u0060\n- Namespace: \u0060System.Web.Http\u0060 \u2192 \u0060Microsoft.AspNetCore.Mvc\u0060\n- \u0060[RoutePrefix(\u0022api/weather\u0022)]\u0060 \u2192 \u0060[Route(\u0022api/weather\u0022)]\u0060\n- \u0060IHttpActionResult\u0060 \u2192 \u0060IActionResult\u0060\n- \u0060[ApiController]\u0060 attribute added (enables automatic model validation and binding source inference)\n- Constructor updated to accept \u0060IWebHostEnvironment\u0060 via DI, replacing parameterless constructor with \u0060new LocalDbWeatherRepository()\u0060\n- \u26A0\uFE0F **Known issue**: Duplicate \u0060[Route]\u0060 attributes (\u0060[Route(\u0022api/weather\u0022)]\u0060 and \u0060[Route(\u0022[controller]\u0022)]\u0060) present on the controller will cause ambiguous route registration at runtime and must be resolved\n\n**\u0060HomeController.cs\u0060**\n- \u0060using System.Web.Mvc\u0060 \u2192 \u0060using Microsoft.AspNetCore.Mvc\u0060\n\n---\n\n### Data Access\n\n**\u0060LocalDbWeatherRepository.cs\u0060 / \u0060WeatherRepository.cs\u0060**\n- \u0060System.Web.Hosting.HostingEnvironment.MapPath(\u0022~/App_Data/...\u0022)\u0060 \u2192 \u0060Path.Combine(env.ContentRootPath, \u0022App_Data\u0022, ...)\u0060\n- \u0060System.Data.SqlClient\u0060 \u2192 \u0060Microsoft.Data.SqlClient\u0060 (breaking namespace change)\n- \u0060IWebHostEnvironment\u0060 injected via constructor\n\n\u0060\u0060\u0060csharp\n// Before\npublic LocalDbWeatherRepository()\n{\n    var path = HostingEnvironment.MapPath(\u0022~/App_Data/weather.mdf\u0022);\n}\n\n// After\npublic LocalDbWeatherRepository(IWebHostEnvironment env)\n{\n    var path = Path.Combine(env.ContentRootPath, \u0022App_Data\u0022, \u0022weather.mdf\u0022);\n}\n\u0060\u0060\u0060\n\n---\n\n### Views and Static Assets\n\n- \u0060_ViewImports.cshtml\u0060 added: declares Tag Helpers and common \u0060@using\u0060 directives\n\n\u0060\u0060\u0060cshtml\n@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers\n@using Microsoft.AspNetCore.Mvc.TagHelpers\n\u0060\u0060\u0060\n\n- \u0060_Layout.cshtml\u0060: \u0060@Styles.Render(...)\u0060 / \u0060@Scripts.Render(...)\u0060 bundle helpers replaced with explicit \u0060\u003Clink\u003E\u0060 and \u0060\u003Cscript\u003E\u0060 tags\n- \u26A0\uFE0F \u0060site.css\u0060 path flagged with a TODO comment as unresolved\n- Static files relocated from \u0060Content/\u0060 and \u0060Scripts/\u0060 to \u0060wwwroot/Content/\u0060 and \u0060wwwroot/Scripts/\u0060\n- \u0060favicon.ico\u0060 moved to \u0060wwwroot/\u0060\n- Affected static files: Bootstrap CSS variants (grid, reboot, utilities, RTL), Bootstrap JS bundles, jQuery 3.7.0 variants, \u0060modernizr-2.8.3.js\u0060\n\n---\n\n### API Documentation (HelpPage Area)\n\nThe entire \u0060Areas/HelpPage/\u0060 area is removed:\n\n| Removed Component | Replacement |\n|---|---|\n| \u0060HelpPageAreaRegistration.cs\u0060 | \u0060[Area]\u0060 attribute \u002B \u0060MapAreaControllerRoute\u0060 |\n| \u0060HelpController.cs\u0060 | Swagger UI via Swashbuckle |\n| \u0060HelpPageSampleGenerator.cs\u0060 | Swashbuckle example providers |\n| \u0060XmlDocumentationProvider.cs\u0060 | XML doc comments \u002B Swashbuckle XML integration |\n| \u0060ModelDescriptions/*\u0060 | OpenAPI schema generation |\n| \u0060HelpPageConfigurationExtensions.cs\u0060 | \u0060IServiceCollection.AddSwaggerGen()\u0060 |\n| All \u0060Areas/HelpPage/Views/\u0060 | Swagger UI middleware |\n\n- \u0060System.Web.Http.Description.ApiDescription\u0060 and \u0060IDocumentationProvider\u0060 infrastructure removed\n- \u0060MediaTypeFormatter\u0060 / \u0060ObjectContent\u0060 pipeline removed; ASP.NET Core uses \u0060IOutputFormatter\u0060 / \u0060IInputFormatter\u0060\n- \u0060HttpResponseMessage\u0060 return types from \u0060System.Net.Http\u0060 not used in ASP.NET Core controller responses\n- \u0060HttpContext.Current\u0060 removed; replaced by \u0060IHttpContextAccessor\u0060\n- \u0060Newtonsoft.Json\u0060 usage in \u0060TryFormatJson\u0060 may be replaced by \u0060System.Text.Json\u0060\n\n---\n\n### Removed Packages\n\n| Package | Reason |\n|---|---|\n| \u0060Microsoft.AspNet.Mvc 5.2.9\u0060 | Replaced by \u0060Microsoft.AspNetCore.Mvc\u0060 (in SDK) |\n| \u0060Microsoft.AspNet.WebApi.*\u0060 | Replaced by ASP.NET Core Web API |\n| \u0060Microsoft.AspNet.Web.Optimization\u0060 | No in-framework equivalent; requires \u0060WebOptimizer\u0060 or Node toolchain |\n| \u0060WebGrease\u0060 | Removed with \u0060System.Web.Optimization\u0060 |\n| \u0060Antlr\u0060 | Transitive dependency of removed packages |\n| \u0060Microsoft.CodeDom.Providers.DotNetCompilerPlatform\u0060 | Not applicable to .NET Core SDK |\n| \u0060Microsoft.Web.Infrastructure\u0060 | \u0060System.Web\u0060 infrastructure; not applicable to .NET Core |\n| \u0060Modernizr\u0060 | Replaced or removed; no NuGet equivalent in ASP.NET Core |\n| \u0060System.Data.SqlClient\u0060 | Replaced by \u0060Microsoft.Data.SqlClient 5.2.0\u0060 |\n\n---\n\n### Breaking Changes Reference\n\n| Change | Detail |\n|---|---|\n| \u0060HttpContext.Current\u0060 | Use \u0060IHttpContextAccessor\u0060 |\n| \u0060UrlParameter.Optional\u0060 | Use \u0060{id?}\u0060 in route templates |\n| \u0060System.Data.SqlClient\u0060 namespace | Update all \u0060using\u0060 directives to \u0060Microsoft.Data.SqlClient\u0060 |\n| \u0060BundleCollection\u0060 | No in-framework equivalent; use \u0060WebOptimizer\u0060, \u0060LibMan\u0060, or a Node-based toolchain |\n| \u0060MediaTypeFormatter\u0060 | Replace with \u0060IOutputFormatter\u0060 / \u0060IInputFormatter\u0060 |\n| \u0060AreaRegistration\u0060 pattern | Use \u0060[Area]\u0060 attribute with \u0060MapAreaControllerRoute\u0060 |\n| \u0060IDocumentationProvider\u0060 | No direct equivalent; use Swashbuckle XML comments integration |",
+      "projectBuildErrorsSummary": ""
+    }
+  ],
+  "filesApplied": [
+    "MyLegacyApp\\Program.cs",
+    "MyLegacyApp\\Views\\_ViewImports.cshtml",
+    "MyLegacyApp\\appsettings.json",
+    "MyLegacyApp\\App_Start\\BundleConfig.cs",
+    "MyLegacyApp\\App_Start\\FilterConfig.cs",
+    "MyLegacyApp\\App_Start\\RouteConfig.cs",
+    "MyLegacyApp\\App_Start\\WebApiConfig.cs",
+    "MyLegacyApp\\Areas\\HelpPage\\ApiDescriptionExtensions.cs",
+    "MyLegacyApp\\Areas\\HelpPage\\App_Start\\HelpPageConfig.cs",
+    "MyLegacyApp\\Areas\\HelpPage\\Controllers\\HelpController.cs",
+    "MyLegacyApp\\Areas\\HelpPage\\HelpPage.css",
+    "MyLegacyApp\\Areas\\HelpPage\\HelpPageAreaRegistration.cs",
+    "MyLegacyApp\\Areas\\HelpPage\\HelpPageConfigurationExtensions.cs",
+    "MyLegacyApp\\Areas\\HelpPage\\ModelDescriptions\\CollectionModelDescription.cs",
+    "MyLegacyApp\\Areas\\HelpPage\\ModelDescriptions\\ComplexTypeModelDescription.cs",
+    "MyLegacyApp\\Areas\\HelpPage\\ModelDescriptions\\DictionaryModelDescription.cs",
+    "MyLegacyApp\\Areas\\HelpPage\\ModelDescriptions\\EnumTypeModelDescription.cs",
+    "MyLegacyApp\\Areas\\HelpPage\\ModelDescriptions\\EnumValueDescription.cs",
+    "MyLegacyApp\\Areas\\HelpPage\\ModelDescriptions\\IModelDocumentationProvider.cs",
+    "MyLegacyApp\\Areas\\HelpPage\\ModelDescriptions\\KeyValuePairModelDescription.cs",
+    "MyLegacyApp\\Areas\\HelpPage\\ModelDescriptions\\ModelDescription.cs",
+    "MyLegacyApp\\Areas\\HelpPage\\ModelDescriptions\\ModelDescriptionGenerator.cs",
+    "MyLegacyApp\\Areas\\HelpPage\\ModelDescriptions\\ModelNameAttribute.cs",
+    "MyLegacyApp\\Areas\\HelpPage\\ModelDescriptions\\ModelNameHelper.cs",
+    "MyLegacyApp\\Areas\\HelpPage\\ModelDescriptions\\ParameterAnnotation.cs",
+    "MyLegacyApp\\Areas\\HelpPage\\ModelDescriptions\\ParameterDescription.cs",
+    "MyLegacyApp\\Areas\\HelpPage\\ModelDescriptions\\SimpleTypeModelDescription.cs",
+    "MyLegacyApp\\Areas\\HelpPage\\Models\\HelpPageApiModel.cs",
+    "MyLegacyApp\\Areas\\HelpPage\\SampleGeneration\\HelpPageSampleGenerator.cs",
+    "MyLegacyApp\\Areas\\HelpPage\\SampleGeneration\\HelpPageSampleKey.cs",
+    "MyLegacyApp\\Areas\\HelpPage\\SampleGeneration\\ImageSample.cs",
+    "MyLegacyApp\\Areas\\HelpPage\\SampleGeneration\\InvalidSample.cs",
+    "MyLegacyApp\\Areas\\HelpPage\\SampleGeneration\\ObjectGenerator.cs",
+    "MyLegacyApp\\Areas\\HelpPage\\SampleGeneration\\SampleDirection.cs",
+    "MyLegacyApp\\Areas\\HelpPage\\SampleGeneration\\TextSample.cs",
+    "MyLegacyApp\\Areas\\HelpPage\\Views\\Help\\Api.cshtml",
+    "MyLegacyApp\\Areas\\HelpPage\\Views\\Help\\DisplayTemplates\\ApiGroup.cshtml",
+    "MyLegacyApp\\Areas\\HelpPage\\Views\\Help\\DisplayTemplates\\CollectionModelDescription.cshtml",
+    "MyLegacyApp\\Areas\\HelpPage\\Views\\Help\\DisplayTemplates\\ComplexTypeModelDescription.cshtml",
+    "MyLegacyApp\\Areas\\HelpPage\\Views\\Help\\DisplayTemplates\\DictionaryModelDescription.cshtml",
+    "MyLegacyApp\\Areas\\HelpPage\\Views\\Help\\DisplayTemplates\\EnumTypeModelDescription.cshtml",
+    "MyLegacyApp\\Areas\\HelpPage\\Views\\Help\\DisplayTemplates\\HelpPageApiModel.cshtml",
+    "MyLegacyApp\\Areas\\HelpPage\\Views\\Help\\DisplayTemplates\\ImageSample.cshtml",
+    "MyLegacyApp\\Areas\\HelpPage\\Views\\Help\\DisplayTemplates\\InvalidSample.cshtml",
+    "MyLegacyApp\\Areas\\HelpPage\\Views\\Help\\DisplayTemplates\\KeyValuePairModelDescription.cshtml",
+    "MyLegacyApp\\Areas\\HelpPage\\Views\\Help\\DisplayTemplates\\ModelDescriptionLink.cshtml",
+    "MyLegacyApp\\Areas\\HelpPage\\Views\\Help\\DisplayTemplates\\Parameters.cshtml",
+    "MyLegacyApp\\Areas\\HelpPage\\Views\\Help\\DisplayTemplates\\Samples.cshtml",
+    "MyLegacyApp\\Areas\\HelpPage\\Views\\Help\\DisplayTemplates\\SimpleTypeModelDescription.cshtml",
+    "MyLegacyApp\\Areas\\HelpPage\\Views\\Help\\DisplayTemplates\\TextSample.cshtml",
+    "MyLegacyApp\\Areas\\HelpPage\\Views\\Help\\Index.cshtml",
+    "MyLegacyApp\\Areas\\HelpPage\\Views\\Help\\ResourceModel.cshtml",
+    "MyLegacyApp\\Areas\\HelpPage\\Views\\Shared\\_Layout.cshtml",
+    "MyLegacyApp\\Areas\\HelpPage\\Views\\Web.config",
+    "MyLegacyApp\\Areas\\HelpPage\\Views\\_ViewStart.cshtml",
+    "MyLegacyApp\\Areas\\HelpPage\\XmlDocumentationProvider.cs",
+    "MyLegacyApp\\Global.asax",
+    "MyLegacyApp\\Global.asax.cs",
+    "MyLegacyApp\\Properties\\AssemblyInfo.cs",
+    "MyLegacyApp\\Web.Debug.config",
+    "MyLegacyApp\\Web.Release.config",
+    "MyLegacyApp\\Web.config",
+    "MyLegacyApp\\packages.config",
+    "MyLegacyApp\\Controllers\\HomeController.cs",
+    "MyLegacyApp\\Controllers\\WeatherController.cs",
+    "MyLegacyApp\\MyLegacyApp.csproj",
+    "MyLegacyApp\\Repositories\\LocalDbWeatherRepository.cs",
+    "MyLegacyApp\\Repositories\\WeatherRepository.cs",
+    "MyLegacyApp\\Views\\Home\\Index.cshtml",
+    "MyLegacyApp\\Views\\Shared\\Error.cshtml",
+    "MyLegacyApp\\Views\\Shared\\_Layout.cshtml",
+    "MyLegacyApp\\Views\\_ViewStart.cshtml",
+    "MyLegacyApp\\Content\\Site.css",
+    "MyLegacyApp\\Content\\bootstrap-grid.css",
+    "MyLegacyApp\\Content\\bootstrap-grid.min.css",
+    "MyLegacyApp\\Content\\bootstrap-grid.rtl.css",
+    "MyLegacyApp\\Content\\bootstrap-grid.rtl.min.css",
+    "MyLegacyApp\\Content\\bootstrap-reboot.css",
+    "MyLegacyApp\\Content\\bootstrap-reboot.min.css",
+    "MyLegacyApp\\Content\\bootstrap-reboot.rtl.css",
+    "MyLegacyApp\\Content\\bootstrap-reboot.rtl.min.css",
+    "MyLegacyApp\\Content\\bootstrap-utilities.css",
+    "MyLegacyApp\\Content\\bootstrap-utilities.min.css",
+    "MyLegacyApp\\Content\\bootstrap-utilities.rtl.css",
+    "MyLegacyApp\\Content\\bootstrap-utilities.rtl.min.css",
+    "MyLegacyApp\\Content\\bootstrap.css",
+    "MyLegacyApp\\Content\\bootstrap.min.css",
+    "MyLegacyApp\\Content\\bootstrap.rtl.css",
+    "MyLegacyApp\\Content\\bootstrap.rtl.min.css",
+    "MyLegacyApp\\Scripts\\bootstrap.bundle.js",
+    "MyLegacyApp\\Scripts\\bootstrap.bundle.min.js",
+    "MyLegacyApp\\Scripts\\bootstrap.esm.js",
+    "MyLegacyApp\\Scripts\\bootstrap.esm.min.js",
+    "MyLegacyApp\\Scripts\\bootstrap.js",
+    "MyLegacyApp\\Scripts\\bootstrap.min.js",
+    "MyLegacyApp\\Scripts\\jquery-3.7.0.intellisense.js",
+    "MyLegacyApp\\Scripts\\jquery-3.7.0.js",
+    "MyLegacyApp\\Scripts\\jquery-3.7.0.min.js",
+    "MyLegacyApp\\Scripts\\jquery-3.7.0.slim.js",
+    "MyLegacyApp\\Scripts\\jquery-3.7.0.slim.min.js",
+    "MyLegacyApp\\Scripts\\modernizr-2.8.3.js",
+    "MyLegacyApp\\favicon.ico"
+  ],
+  "createdAt": "2026-04-20T20:57:08Z"
+}

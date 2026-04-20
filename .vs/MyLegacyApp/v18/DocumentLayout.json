@@ -1,50 +1,58 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\LegacyApp\\MyLegacyApp\\",
+  "WorkspaceRootPath": "C:\\Users\\ROG\\prj\\MyLegacyApp2\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{69E8C4E2-14B6-4E51-828B-152A7071B4B8}|MyLegacyApp\\MyLegacyApp.csproj|C:\\LegacyApp\\MyLegacyApp\\mylegacyapp\\controllers\\weathercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\ROG\\prj\\MyLegacyApp2\\artifactWorkspace\\a65c2d6d-a53c-4b75-8b09-8ce726600338\\nextsteps.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:artifactWorkspace\\a65c2d6d-a53c-4b75-8b09-8ce726600338\\nextsteps.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\ROG\\prj\\MyLegacyApp2\\artifactWorkspace\\a65c2d6d-a53c-4b75-8b09-8ce726600338\\transformation-plan.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:artifactWorkspace\\a65c2d6d-a53c-4b75-8b09-8ce726600338\\transformation-plan.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{69E8C4E2-14B6-4E51-828B-152A7071B4B8}|MyLegacyApp\\MyLegacyApp.csproj|c:\\users\\rog\\prj\\mylegacyapp2\\mylegacyapp\\controllers\\weathercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{69E8C4E2-14B6-4E51-828B-152A7071B4B8}|MyLegacyApp\\MyLegacyApp.csproj|solutionrelative:mylegacyapp\\controllers\\weathercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{69E8C4E2-14B6-4E51-828B-152A7071B4B8}|MyLegacyApp\\MyLegacyApp.csproj|c:\\legacyapp\\mylegacyapp\\mylegacyapp\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "AbsoluteMoniker": "D:0:0:{69E8C4E2-14B6-4E51-828B-152A7071B4B8}|MyLegacyApp\\MyLegacyApp.csproj|c:\\users\\rog\\prj\\mylegacyapp2\\mylegacyapp\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{69E8C4E2-14B6-4E51-828B-152A7071B4B8}|MyLegacyApp\\MyLegacyApp.csproj|solutionrelative:mylegacyapp\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{69E8C4E2-14B6-4E51-828B-152A7071B4B8}|MyLegacyApp\\MyLegacyApp.csproj|C:\\LegacyApp\\MyLegacyApp\\mylegacyapp\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "AbsoluteMoniker": "D:0:0:{69E8C4E2-14B6-4E51-828B-152A7071B4B8}|MyLegacyApp\\MyLegacyApp.csproj|c:\\users\\rog\\prj\\mylegacyapp2\\mylegacyapp\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{69E8C4E2-14B6-4E51-828B-152A7071B4B8}|MyLegacyApp\\MyLegacyApp.csproj|solutionrelative:mylegacyapp\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{69E8C4E2-14B6-4E51-828B-152A7071B4B8}|MyLegacyApp\\MyLegacyApp.csproj|C:\\LegacyApp\\MyLegacyApp\\mylegacyapp\\repositories\\localdbweatherrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{69E8C4E2-14B6-4E51-828B-152A7071B4B8}|MyLegacyApp\\MyLegacyApp.csproj|c:\\users\\rog\\prj\\mylegacyapp2\\mylegacyapp\\repositories\\localdbweatherrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{69E8C4E2-14B6-4E51-828B-152A7071B4B8}|MyLegacyApp\\MyLegacyApp.csproj|solutionrelative:mylegacyapp\\repositories\\localdbweatherrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{69E8C4E2-14B6-4E51-828B-152A7071B4B8}|MyLegacyApp\\MyLegacyApp.csproj|C:\\LegacyApp\\MyLegacyApp\\mylegacyapp\\models\\city.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{69E8C4E2-14B6-4E51-828B-152A7071B4B8}|MyLegacyApp\\MyLegacyApp.csproj|c:\\users\\rog\\prj\\mylegacyapp2\\mylegacyapp\\models\\city.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{69E8C4E2-14B6-4E51-828B-152A7071B4B8}|MyLegacyApp\\MyLegacyApp.csproj|solutionrelative:mylegacyapp\\models\\city.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{69E8C4E2-14B6-4E51-828B-152A7071B4B8}|MyLegacyApp\\MyLegacyApp.csproj|C:\\LegacyApp\\MyLegacyApp\\mylegacyapp\\models\\forecast.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{69E8C4E2-14B6-4E51-828B-152A7071B4B8}|MyLegacyApp\\MyLegacyApp.csproj|c:\\users\\rog\\prj\\mylegacyapp2\\mylegacyapp\\models\\forecast.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{69E8C4E2-14B6-4E51-828B-152A7071B4B8}|MyLegacyApp\\MyLegacyApp.csproj|solutionrelative:mylegacyapp\\models\\forecast.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{69E8C4E2-14B6-4E51-828B-152A7071B4B8}|MyLegacyApp\\MyLegacyApp.csproj|C:\\LegacyApp\\MyLegacyApp\\mylegacyapp\\repositories\\iweatherrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{69E8C4E2-14B6-4E51-828B-152A7071B4B8}|MyLegacyApp\\MyLegacyApp.csproj|c:\\users\\rog\\prj\\mylegacyapp2\\mylegacyapp\\repositories\\iweatherrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{69E8C4E2-14B6-4E51-828B-152A7071B4B8}|MyLegacyApp\\MyLegacyApp.csproj|solutionrelative:mylegacyapp\\repositories\\iweatherrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{69E8C4E2-14B6-4E51-828B-152A7071B4B8}|MyLegacyApp\\MyLegacyApp.csproj|C:\\LegacyApp\\MyLegacyApp\\mylegacyapp\\repositories\\weatherrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{69E8C4E2-14B6-4E51-828B-152A7071B4B8}|MyLegacyApp\\MyLegacyApp.csproj|c:\\users\\rog\\prj\\mylegacyapp2\\mylegacyapp\\repositories\\weatherrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{69E8C4E2-14B6-4E51-828B-152A7071B4B8}|MyLegacyApp\\MyLegacyApp.csproj|solutionrelative:mylegacyapp\\repositories\\weatherrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{69E8C4E2-14B6-4E51-828B-152A7071B4B8}|MyLegacyApp\\MyLegacyApp.csproj|C:\\LegacyApp\\MyLegacyApp\\mylegacyapp\\areas\\helppage\\app_start\\helppageconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{69E8C4E2-14B6-4E51-828B-152A7071B4B8}|MyLegacyApp\\MyLegacyApp.csproj|solutionrelative:mylegacyapp\\areas\\helppage\\app_start\\helppageconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{69E8C4E2-14B6-4E51-828B-152A7071B4B8}|MyLegacyApp\\MyLegacyApp.csproj|C:\\LegacyApp\\MyLegacyApp\\mylegacyapp\\app_data\\xmldocument.xml||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "AbsoluteMoniker": "D:0:0:{69E8C4E2-14B6-4E51-828B-152A7071B4B8}|MyLegacyApp\\MyLegacyApp.csproj|c:\\users\\rog\\prj\\mylegacyapp2\\mylegacyapp\\app_data\\xmldocument.xml||{8B382828-6202-11D1-8870-0000F87579D2}",
       "RelativeMoniker": "D:0:0:{69E8C4E2-14B6-4E51-828B-152A7071B4B8}|MyLegacyApp\\MyLegacyApp.csproj|solutionrelative:mylegacyapp\\app_data\\xmldocument.xml||{8B382828-6202-11D1-8870-0000F87579D2}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{69E8C4E2-14B6-4E51-828B-152A7071B4B8}|MyLegacyApp\\MyLegacyApp.csproj|C:\\LegacyApp\\MyLegacyApp\\mylegacyapp\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{69E8C4E2-14B6-4E51-828B-152A7071B4B8}|MyLegacyApp\\MyLegacyApp.csproj|c:\\users\\rog\\prj\\mylegacyapp2\\mylegacyapp\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{69E8C4E2-14B6-4E51-828B-152A7071B4B8}|MyLegacyApp\\MyLegacyApp.csproj|solutionrelative:mylegacyapp\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\ROG\\prj\\MyLegacyApp2\\mylegacyapp\\areas\\helppage\\app_start\\helppageconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:mylegacyapp\\areas\\helppage\\app_start\\helppageconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -54,15 +62,135 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 8,
+          "SelectedChildIndex": 1,
           "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "nextsteps.md",
+              "DocumentMoniker": "C:\\Users\\ROG\\prj\\MyLegacyApp2\\artifactWorkspace\\a65c2d6d-a53c-4b75-8b09-8ce726600338\\nextsteps.md",
+              "RelativeDocumentMoniker": "artifactWorkspace\\a65c2d6d-a53c-4b75-8b09-8ce726600338\\nextsteps.md",
+              "ToolTip": "C:\\Users\\ROG\\prj\\MyLegacyApp2\\artifactWorkspace\\a65c2d6d-a53c-4b75-8b09-8ce726600338\\nextsteps.md",
+              "RelativeToolTip": "artifactWorkspace\\a65c2d6d-a53c-4b75-8b09-8ce726600338\\nextsteps.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-04-20T21:18:40.981Z",
+              "EditorCaption": ""
+            },
             {
               "$type": "Document",
               "DocumentIndex": 1,
+              "Title": "transformation-plan.md",
+              "DocumentMoniker": "C:\\Users\\ROG\\prj\\MyLegacyApp2\\artifactWorkspace\\a65c2d6d-a53c-4b75-8b09-8ce726600338\\transformation-plan.md",
+              "RelativeDocumentMoniker": "artifactWorkspace\\a65c2d6d-a53c-4b75-8b09-8ce726600338\\transformation-plan.md",
+              "ToolTip": "C:\\Users\\ROG\\prj\\MyLegacyApp2\\artifactWorkspace\\a65c2d6d-a53c-4b75-8b09-8ce726600338\\transformation-plan.md",
+              "RelativeToolTip": "artifactWorkspace\\a65c2d6d-a53c-4b75-8b09-8ce726600338\\transformation-plan.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAI4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-04-20T21:18:41.001Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "IWeatherRepository.cs",
+              "DocumentMoniker": "C:\\Users\\ROG\\prj\\MyLegacyApp2\\MyLegacyApp\\Repositories\\IWeatherRepository.cs",
+              "RelativeDocumentMoniker": "MyLegacyApp\\Repositories\\IWeatherRepository.cs",
+              "ToolTip": "C:\\Users\\ROG\\prj\\MyLegacyApp2\\MyLegacyApp\\Repositories\\IWeatherRepository.cs",
+              "RelativeToolTip": "MyLegacyApp\\Repositories\\IWeatherRepository.cs",
+              "ViewState": "AgIAABIAAAAAAAAAAMBUwBUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-28T12:52:01.108Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Forecast.cs",
+              "DocumentMoniker": "C:\\Users\\ROG\\prj\\MyLegacyApp2\\MyLegacyApp\\Models\\Forecast.cs",
+              "RelativeDocumentMoniker": "MyLegacyApp\\Models\\Forecast.cs",
+              "ToolTip": "C:\\Users\\ROG\\prj\\MyLegacyApp2\\MyLegacyApp\\Models\\Forecast.cs",
+              "RelativeToolTip": "MyLegacyApp\\Models\\Forecast.cs",
+              "ViewState": "AgIAABYAAAAAAAAAAMBUwBkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-28T12:51:56.669Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "City.cs",
+              "DocumentMoniker": "C:\\Users\\ROG\\prj\\MyLegacyApp2\\MyLegacyApp\\Models\\City.cs",
+              "RelativeDocumentMoniker": "MyLegacyApp\\Models\\City.cs",
+              "ToolTip": "C:\\Users\\ROG\\prj\\MyLegacyApp2\\MyLegacyApp\\Models\\City.cs",
+              "RelativeToolTip": "MyLegacyApp\\Models\\City.cs",
+              "ViewState": "AgIAACUAAAAAAAAAAMBUwCgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-28T12:51:53.11Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "LocalDbWeatherRepository.cs",
+              "DocumentMoniker": "C:\\Users\\ROG\\prj\\MyLegacyApp2\\MyLegacyApp\\Repositories\\LocalDbWeatherRepository.cs",
+              "RelativeDocumentMoniker": "MyLegacyApp\\Repositories\\LocalDbWeatherRepository.cs",
+              "ToolTip": "C:\\Users\\ROG\\prj\\MyLegacyApp2\\MyLegacyApp\\Repositories\\LocalDbWeatherRepository.cs",
+              "RelativeToolTip": "MyLegacyApp\\Repositories\\LocalDbWeatherRepository.cs",
+              "ViewState": "AgIAAEgBAAAAAAAAAAAowGoBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-28T12:55:09.693Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "WeatherController.cs",
+              "DocumentMoniker": "C:\\Users\\ROG\\prj\\MyLegacyApp2\\MyLegacyApp\\Controllers\\WeatherController.cs",
+              "RelativeDocumentMoniker": "MyLegacyApp\\Controllers\\WeatherController.cs",
+              "ToolTip": "C:\\Users\\ROG\\prj\\MyLegacyApp2\\MyLegacyApp\\Controllers\\WeatherController.cs",
+              "RelativeToolTip": "MyLegacyApp\\Controllers\\WeatherController.cs",
+              "ViewState": "AgIAACMAAAAAAAAAAAAQwDgAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-28T12:52:10.174Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "C:\\Users\\ROG\\prj\\MyLegacyApp2\\MyLegacyApp\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "MyLegacyApp\\Controllers\\HomeController.cs",
+              "ToolTip": "C:\\Users\\ROG\\prj\\MyLegacyApp2\\MyLegacyApp\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "MyLegacyApp\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-28T15:22:45.992Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "HelpPageConfig.cs",
+              "DocumentMoniker": "C:\\Users\\ROG\\prj\\MyLegacyApp2\\MyLegacyApp\\Areas\\HelpPage\\App_Start\\HelpPageConfig.cs",
+              "RelativeDocumentMoniker": "MyLegacyApp\\Areas\\HelpPage\\App_Start\\HelpPageConfig.cs",
+              "ToolTip": "C:\\Users\\ROG\\prj\\MyLegacyApp2\\MyLegacyApp\\Areas\\HelpPage\\App_Start\\HelpPageConfig.cs",
+              "RelativeToolTip": "MyLegacyApp\\Areas\\HelpPage\\App_Start\\HelpPageConfig.cs",
+              "ViewState": "AgIAAIoAAAAAAAAAAEBVwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-20T21:18:41.102Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
               "Title": "Index.cshtml",
-              "DocumentMoniker": "C:\\LegacyApp\\MyLegacyApp\\MyLegacyApp\\Views\\Home\\Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\ROG\\prj\\MyLegacyApp2\\MyLegacyApp\\Views\\Home\\Index.cshtml",
               "RelativeDocumentMoniker": "MyLegacyApp\\Views\\Home\\Index.cshtml",
-              "ToolTip": "C:\\LegacyApp\\MyLegacyApp\\MyLegacyApp\\Views\\Home\\Index.cshtml",
+              "ToolTip": "C:\\Users\\ROG\\prj\\MyLegacyApp2\\MyLegacyApp\\Views\\Home\\Index.cshtml",
               "RelativeToolTip": "MyLegacyApp\\Views\\Home\\Index.cshtml",
               "ViewState": "AgIAAAAAAAAAAAAAAAAmwAcAAAAyAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
@@ -72,123 +200,41 @@
             {
               "$type": "Document",
               "DocumentIndex": 10,
-              "Title": "HomeController.cs",
-              "DocumentMoniker": "C:\\LegacyApp\\MyLegacyApp\\MyLegacyApp\\Controllers\\HomeController.cs",
-              "RelativeDocumentMoniker": "MyLegacyApp\\Controllers\\HomeController.cs",
-              "ToolTip": "C:\\LegacyApp\\MyLegacyApp\\MyLegacyApp\\Controllers\\HomeController.cs",
-              "RelativeToolTip": "MyLegacyApp\\Controllers\\HomeController.cs",
-              "ViewState": "AgIAAAsAAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-28T15:22:45.992Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "IWeatherRepository.cs",
-              "DocumentMoniker": "C:\\LegacyApp\\MyLegacyApp\\MyLegacyApp\\Repositories\\IWeatherRepository.cs",
-              "RelativeDocumentMoniker": "MyLegacyApp\\Repositories\\IWeatherRepository.cs",
-              "ToolTip": "C:\\LegacyApp\\MyLegacyApp\\MyLegacyApp\\Repositories\\IWeatherRepository.cs",
-              "RelativeToolTip": "MyLegacyApp\\Repositories\\IWeatherRepository.cs",
-              "ViewState": "AgIAABIAAAAAAAAAAMBUwBUAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-28T12:52:01.108Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "Forecast.cs",
-              "DocumentMoniker": "C:\\LegacyApp\\MyLegacyApp\\MyLegacyApp\\Models\\Forecast.cs",
-              "RelativeDocumentMoniker": "MyLegacyApp\\Models\\Forecast.cs",
-              "ToolTip": "C:\\LegacyApp\\MyLegacyApp\\MyLegacyApp\\Models\\Forecast.cs",
-              "RelativeToolTip": "MyLegacyApp\\Models\\Forecast.cs",
-              "ViewState": "AgIAABYAAAAAAAAAAMBUwBkAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-28T12:51:56.669Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "City.cs",
-              "DocumentMoniker": "C:\\LegacyApp\\MyLegacyApp\\MyLegacyApp\\Models\\City.cs",
-              "RelativeDocumentMoniker": "MyLegacyApp\\Models\\City.cs",
-              "ToolTip": "C:\\LegacyApp\\MyLegacyApp\\MyLegacyApp\\Models\\City.cs",
-              "RelativeToolTip": "MyLegacyApp\\Models\\City.cs",
-              "ViewState": "AgIAACUAAAAAAAAAAMBUwCgAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-28T12:51:53.11Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "LocalDbWeatherRepository.cs",
-              "DocumentMoniker": "C:\\LegacyApp\\MyLegacyApp\\MyLegacyApp\\Repositories\\LocalDbWeatherRepository.cs",
-              "RelativeDocumentMoniker": "MyLegacyApp\\Repositories\\LocalDbWeatherRepository.cs",
-              "ToolTip": "C:\\LegacyApp\\MyLegacyApp\\MyLegacyApp\\Repositories\\LocalDbWeatherRepository.cs",
-              "RelativeToolTip": "MyLegacyApp\\Repositories\\LocalDbWeatherRepository.cs",
-              "ViewState": "AgIAAEgBAAAAAAAAAAAowGoBAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-28T12:55:09.693Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "HelpPageConfig.cs",
-              "DocumentMoniker": "C:\\LegacyApp\\MyLegacyApp\\MyLegacyApp\\Areas\\HelpPage\\App_Start\\HelpPageConfig.cs",
-              "RelativeDocumentMoniker": "MyLegacyApp\\Areas\\HelpPage\\App_Start\\HelpPageConfig.cs",
-              "ToolTip": "C:\\LegacyApp\\MyLegacyApp\\MyLegacyApp\\Areas\\HelpPage\\App_Start\\HelpPageConfig.cs",
-              "RelativeToolTip": "MyLegacyApp\\Areas\\HelpPage\\App_Start\\HelpPageConfig.cs",
-              "ViewState": "AgIAAIoAAAAAAAAAAEBVwAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-28T15:18:17.256Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
               "Title": "XmlDocument.xml",
-              "DocumentMoniker": "C:\\LegacyApp\\MyLegacyApp\\MyLegacyApp\\App_Data\\XmlDocument.xml",
+              "DocumentMoniker": "C:\\Users\\ROG\\prj\\MyLegacyApp2\\MyLegacyApp\\App_Data\\XmlDocument.xml",
               "RelativeDocumentMoniker": "MyLegacyApp\\App_Data\\XmlDocument.xml",
-              "ToolTip": "C:\\LegacyApp\\MyLegacyApp\\MyLegacyApp\\App_Data\\XmlDocument.xml",
+              "ToolTip": "C:\\Users\\ROG\\prj\\MyLegacyApp2\\MyLegacyApp\\App_Data\\XmlDocument.xml",
               "RelativeToolTip": "MyLegacyApp\\App_Data\\XmlDocument.xml",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAADUAAAAGAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003576|",
-              "WhenOpened": "2026-01-28T15:19:36.673Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "WeatherController.cs",
-              "DocumentMoniker": "C:\\LegacyApp\\MyLegacyApp\\MyLegacyApp\\Controllers\\WeatherController.cs",
-              "RelativeDocumentMoniker": "MyLegacyApp\\Controllers\\WeatherController.cs",
-              "ToolTip": "C:\\LegacyApp\\MyLegacyApp\\MyLegacyApp\\Controllers\\WeatherController.cs",
-              "RelativeToolTip": "MyLegacyApp\\Controllers\\WeatherController.cs",
-              "ViewState": "AgIAACMAAAAAAAAAAAAQwDgAAAAeAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-28T12:52:10.174Z",
+              "WhenOpened": "2026-01-28T15:19:36.673Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 4,
               "Title": "_Layout.cshtml",
-              "DocumentMoniker": "C:\\LegacyApp\\MyLegacyApp\\MyLegacyApp\\Views\\Shared\\_Layout.cshtml",
+              "DocumentMoniker": "C:\\Users\\ROG\\prj\\MyLegacyApp2\\MyLegacyApp\\Views\\Shared\\_Layout.cshtml",
               "RelativeDocumentMoniker": "MyLegacyApp\\Views\\Shared\\_Layout.cshtml",
-              "ToolTip": "C:\\LegacyApp\\MyLegacyApp\\MyLegacyApp\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Users\\ROG\\prj\\MyLegacyApp2\\MyLegacyApp\\Views\\Shared\\_Layout.cshtml",
               "RelativeToolTip": "MyLegacyApp\\Views\\Shared\\_Layout.cshtml",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAApAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-01-28T15:38:36.883Z"
+              "WhenOpened": "2026-01-28T15:38:36.883Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 9,
               "Title": "WeatherRepository.cs",
-              "DocumentMoniker": "C:\\LegacyApp\\MyLegacyApp\\MyLegacyApp\\Repositories\\WeatherRepository.cs",
+              "DocumentMoniker": "C:\\Users\\ROG\\prj\\MyLegacyApp2\\MyLegacyApp\\Repositories\\WeatherRepository.cs",
               "RelativeDocumentMoniker": "MyLegacyApp\\Repositories\\WeatherRepository.cs",
-              "ToolTip": "C:\\LegacyApp\\MyLegacyApp\\MyLegacyApp\\Repositories\\WeatherRepository.cs",
+              "ToolTip": "C:\\Users\\ROG\\prj\\MyLegacyApp2\\MyLegacyApp\\Repositories\\WeatherRepository.cs",
               "RelativeToolTip": "MyLegacyApp\\Repositories\\WeatherRepository.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAC8AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-28T12:52:06.033Z"
+              "WhenOpened": "2026-01-28T12:52:06.033Z",
+              "EditorCaption": ""
             }
           ]
         }

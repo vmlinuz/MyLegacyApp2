@@ -1,0 +1,4 @@
+ProjectName,FileName,DetectionType,DetectionItem,Description,SeverityLevel,Recommendation
+MyLegacyApp,N/A,ExternalConnectivityConsiderations,ExternalServiceConnectivity,Detected feature HttpLibraryFeature. Project potentially connects to external services.,Low,Recommend verifying the external service connectivity for Linux.
+MyLegacyApp,N/A,WindowsSpecificConsiderations,FilePermission,Detected feature FileAccessControlFeature. Project contains APIs that can be used to modify file permissions.,Low,Recommend verifying file permissions.
+MyLegacyApp,WeatherController.cs,WindowsSpecificConsiderations,API,'Microsoft.AspNetCore.Mvc.ControllerBase.Ok(object?)' of package 'Microsoft.AspNetCore.Mvc.Core-10.0.0-SDK' is cross-platform incompatible.,High,No recommendation
